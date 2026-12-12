@@ -12,6 +12,32 @@ Paul Erdős and Ronald L. Graham, Old and New Problems and Results in Combinator
 
 Each $k$ with $1\le k\le n$ divides $L_n$, so $a_n=\sum_{k=1}^{n}(L_n/k)$ is a positive integer. If $d_n$ denotes the denominator in lowest terms, then $d_n=L_n/\gcd(a_n,L_n)$.
 
+## Source attribution
+
+Authors: Paul Erdős, Ronald L. Graham
+
+Location: Section 4, Unit Fractions, printed page 34 (PDF page 30), the second infinitude clause in the sentence beginning “If we set”. It asks about a common divisor greater than one.
+
+Peter Shiu’s Theorem 2 gives an infinite family by taking prime three and leading digit two. Thomas F. Bloom credits Stefan Steinerberger with the base-three argument. Laughing Bear provided a complete Lean script for the infinitude in Formal Conjectures pull request 8217.
+
+Previous manuscript commit: `5cd12419c4cfe07b6a6b5ef31ba38737bf876444`
+
+## 中文题名
+
+埃尔德什和格雷厄姆的调和数通分可约无穷性问题
+
+## 中文题面
+
+对正整数 $n$，令 $L_n=\operatorname{lcm}(1,\ldots,n)$，并由 $\sum_{k=1}^{n}\frac{1}{k}=\frac{a_n}{L_n}$ 定义 $a_n$。是否有无穷多个正整数 $n$ 满足 $\gcd(a_n,L_n)>1$？
+
+## 中文假设
+
+每个满足 $1\le k\le n$ 的整数 $k$ 都整除 $L_n$，所以 $a_n=\sum_{k=1}^{n}(L_n/k)$ 是正整数。记既约分母为 $d_n$，则 $d_n=L_n/\gcd(a_n,L_n)$。
+
+## 中文来源说明
+
+Paul Erdős、Ronald L. Graham，《组合数论中的新旧问题与结果》，Monographies de L’Enseignement Mathématique 第 28 册，1980 年。第 4 节“单位分数”，印刷第 34 页（PDF 第 30 页），“If we set”起首句的第二个无穷性子问，询问最大公因数大于一。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
