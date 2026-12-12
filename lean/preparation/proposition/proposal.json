@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$",
+      "id": "positive-index",
+      "lean_fragment": "n : ℕ | 1 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $L_n=\\operatorname{lcm}(1,\\ldots,n)$",
+      "id": "least-common-multiple",
+      "lean_fragment": "let L : ℕ → ℕ := fun n => (Finset.Icc 1 n).lcm (fun k => k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $k$ with $1\\le k\\le n$ divides $L_n$, so $a_n=\\sum_{k=1}^{n}(L_n/k)$ is a positive integer.",
+      "id": "common-numerator",
+      "lean_fragment": "let a : ℕ → ℕ := fun n => (Finset.Icc 1 n).sum (fun k => L n / k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $d_n$ denotes the denominator in lowest terms, then $d_n=L_n/\\gcd(a_n,L_n)$.",
+      "id": "reduced-denominator",
+      "lean_fragment": "1 < Nat.gcd (a n) (L n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many positive integers $n$ for which $\\gcd(a_n,L_n)>1$?",
+      "id": "infinitely-many-reducible-indices",
+      "lean_fragment": "Set.Infinite {n : ℕ | 1 ≤ n ∧ 1 < Nat.gcd (a n) (L n)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c30fdab7560cbe12edf4b624ad7f28bc6e14776d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition captures the second infinitude clause. For prime three, each index obtained by repeatedly tripling six starts with digit two in base three. The reduced numerator of the second harmonic number is three, so Wilms’s criterion makes the common gcd divisible by three at each index. The indices strictly increase, which proves infinitude. The Palomar receipt covers the divisibility criterion alone. The first build attempt for the direct script required maintainer approval.",
+      "credit": "Paul Erdős and Ronald L. Graham asked the question in 1980. Peter Shiu’s Theorem 2 and Wouter van Doorn’s Corollary 2 give written routes to an affirmative answer. Thomas F. Bloom credits Stefan Steinerberger for the base-three observation. Alexander Wilms formalized the prime divisibility criterion, and Laughing Bear supplied a direct Lean script in Formal Conjectures PR 8217.",
+      "motivation": "A harmonic sum has a standard common denominator. The question asks whether reducing the fraction makes that denominator strictly smaller at infinitely many indices.",
+      "statement": "For a positive integer $n$, let $L_n=\\operatorname{lcm}(1,\\ldots,n)$ and define $a_n$ by $\\sum_{k=1}^{n}\\frac{1}{k}=\\frac{a_n}{L_n}$. Are there infinitely many positive integers $n$ for which $\\gcd(a_n,L_n)>1$?",
+      "title": "Erdős and Graham’s question on infinitely many reducible harmonic fractions"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题表达原书的第二个无穷性子问。取素数三，从六开始不断乘三，每个下标的三进制首位均为二。第二个调和数的既约分子为三，由 Wilms 判据可知每个下标对应的最大公因数都被三整除。这族下标严格递增，故可约下标有无穷多个。Palomar 回执仅覆盖素数整除判据。直接证明脚本的首次构建需要维护者批准。",
+      "credit": "Paul Erdős 和 Ronald L. Graham 于 1980 年提出此问。Peter Shiu 的定理 2 和 Wouter van Doorn 的推论 2 分别给出书面肯定解答。Thomas F. Bloom 将三进制论证归功于 Stefan Steinerberger。Alexander Wilms 形式化了素数整除判据，Laughing Bear 在 Formal Conjectures PR 8217 中提供了直接证明脚本。",
+      "motivation": "调和和式可用前若干正整数的最小公倍数通分。原题询问约分使分母严格变小的下标是否无穷。",
+      "statement": "对正整数 $n$，令 $L_n=\\operatorname{lcm}(1,\\ldots,n)$，并由 $\\sum_{k=1}^{n}\\frac{1}{k}=\\frac{a_n}{L_n}$ 定义 $a_n$。是否有无穷多个正整数 $n$ 满足 $\\gcd(a_n,L_n)>1$？",
+      "title": "埃尔德什和格雷厄姆的调和数通分可约无穷性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-203055-2E45-HarmonicFractionsAreReducibleInfinitelyOften",
+  "review_scope": {
+    "boundary_cases": "The index zero is outside the domain. At one the gcd is one. At six the gcd is three.",
+    "correspondence": {
+      "conclusion": "The set of positive indices for which the gcd of the two prescribed integers exceeds one is infinite.",
+      "correspondence": "The lcm, exact integer quotients, positive-index guard and strict gcd inequality match the original formula and question.",
+      "definitions": "The book writes a over L_n. The manuscript writes a_n and expands the common numerator by multiplying the harmonic sum by L_n.",
+      "hypotheses": "The index n is a positive integer. The summation runs over positive integers up to n.",
+      "reviewer": "site-review-kvmtOA9OeRXew0w-kbmZWJE05mefW31z3OqCmc8zIW8",
+      "scope": "The target covers the book's reducibility infinitude clause only.",
+      "source_statement": "Erdős and Graham, Old and New Problems and Results in Combinatorial Number Theory, Section 4, printed page 34 (PDF page 30), second infinitude clause of the sentence beginning “If we set”."
+    },
+    "dependencies": "The frozen file imports Mathlib. Shiu, van Doorn, Palomar and PR 8217 are attribution and review evidence.",
+    "domains": "The index, lcm, common numerator and gcd use natural numbers. The harmonic-sum identity is interpreted over the rationals.",
+    "nonvacuity": "The family 2·3^k for integers k ≥ 1 is strictly increasing and has gcd divisible by three.",
+    "preparer": "site-publication-c30fdab7560cbe12edf4b624ad7f28bc6e14776d",
+    "reviewer": "site-review-kvmtOA9OeRXew0w-kbmZWJE05mefW31z3OqCmc8zIW8",
+    "source_sha256": "8f57a0bd45769e52fc865589e1459c36507beb98026b83093700e292e03fd8e9",
+    "target_digest": "06aba4f1bb26f345a9391dc1e7d8be61dd24ccb3364090ecd82584a69982e957"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 4, Unit Fractions, printed page 34 (PDF page 30), the second infinitude clause in the sentence beginning “If we set”. It asks about a common divisor greater than one.",
+    "path": "README.md",
+    "prior_credit": "Peter Shiu’s Theorem 2 proves the infinite family from prime three and leading digit two. Thomas F. Bloom credits Stefan Steinerberger with the base-three argument. Alexander Wilms formally verified the relevant prime divisibility criterion through Palomar. Wouter van Doorn’s Corollary 2 gives a separate proof through infinitely many strict drops in the reduced denominator. Laughing Bear provided a direct Lean proof script at the pinned revision of Formal Conjectures pull request 8217. Its first upstream build attempt requires approval.",
+    "revision": "c30fdab7560cbe12edf4b624ad7f28bc6e14776d",
+    "sha256": "8f57a0bd45769e52fc865589e1459c36507beb98026b83093700e292e03fd8e9"
+  },
+  "source_digest": "8f57a0bd45769e52fc865589e1459c36507beb98026b83093700e292e03fd8e9",
+  "sources": {
+    "README.md": {
+      "sha256": "8f57a0bd45769e52fc865589e1459c36507beb98026b83093700e292e03fd8e9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet L : ℕ → ℕ := fun n => (Finset.Icc 1 n).lcm (fun k => k)\nlet a : ℕ → ℕ := fun n => (Finset.Icc 1 n).sum (fun k => L n / k)\nSet.Infinite {n : ℕ | 1 ≤ n ∧ 1 < Nat.gcd (a n) (L n)}\n\n)\n",
+    "state": "preparing",
+    "target_digest": "06aba4f1bb26f345a9391dc1e7d8be61dd24ccb3364090ecd82584a69982e957"
+  },
+  "target_id": "proposition"
+}

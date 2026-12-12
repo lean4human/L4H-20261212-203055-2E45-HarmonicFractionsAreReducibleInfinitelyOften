@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard excludes zero and includes one in the domain.",
+      "clause": "positive-index",
+      "conclusion": "Every member has a positive index.",
+      "definitions": "The same index n is used in both L and a.",
+      "dependencies": "The guard uses the natural-number order from Mathlib.",
+      "hypotheses": "The guard 1 ≤ n enforces positivity.",
+      "nonvacuity": "The domain contains every natural number from one onward.",
+      "quantifiers": "The set ranges over natural numbers.",
+      "scope_and_credit": "Erdős and Graham sum from one to n on printed page 34.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the interval is the singleton containing one and L 1 = 1.",
+      "clause": "least-common-multiple",
+      "conclusion": "L n is the least common multiple of one through n.",
+      "definitions": "Finset.Icc 1 n includes both endpoints. The lcm takes each member by the identity function.",
+      "dependencies": "The definition uses Mathlib's finite interval and finite lcm.",
+      "hypotheses": "Every member is a positive natural number.",
+      "nonvacuity": "For n ≥ 1 the interval contains one and its lcm is positive.",
+      "quantifiers": "The definition applies to each positive n.",
+      "scope_and_credit": "This is the book's specified common denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the sole summand is one.",
+      "clause": "common-numerator",
+      "conclusion": "The finite sum gives the numerator a_n over the prescribed denominator L_n.",
+      "definitions": "Multiplying the book's equation by L_n gives the sum of L_n / k.",
+      "dependencies": "Exactness follows from the lcm divisibility property and the bounds on the summation index.",
+      "hypotheses": "Each k is positive and divides L_n. Natural-number division is exact in each term.",
+      "nonvacuity": "The term at k = 1 is L_n, which is positive.",
+      "quantifiers": "The finite sum has one term for each k from one through n.",
+      "scope_and_credit": "The book writes a at fixed n. The manuscript writes a_n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A gcd of one gives equality of the denominators. Every larger gcd gives strict inequality.",
+      "clause": "reduced-denominator",
+      "conclusion": "The gcd predicate expresses exactly that the reduced denominator is strictly smaller than L_n.",
+      "definitions": "Reduction divides the numerator and denominator by their positive gcd.",
+      "dependencies": "The equivalence uses exact division by a positive divisor of L_n.",
+      "hypotheses": "Both a_n and L_n are positive integers.",
+      "nonvacuity": "At n = 6 the common denominator is 60, the numerator is 147 and the reduced denominator is 20.",
+      "quantifiers": "The identity holds at every positive index.",
+      "scope_and_credit": "The manuscript's denominator identity makes the book's reducibility test explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The gcd at one is one. The first index of the family 2·3^k with k ≥ 1 is six.",
+      "clause": "infinitely-many-reducible-indices",
+      "conclusion": "The target gives the affirmative answer to the second infinitude clause. Its negation gives the negative answer.",
+      "definitions": "Nat.gcd computes the gcd of the prescribed common numerator and denominator.",
+      "dependencies": "The proposition uses Mathlib. The written arguments provide independent evidence for its truth.",
+      "hypotheses": "Membership requires positivity and a gcd strictly larger than one.",
+      "nonvacuity": "Shiu's Theorem 2 supplies the strictly increasing family 2·3^k for k ≥ 1.",
+      "quantifiers": "Set.Infinite concerns infinitely many distinct positive indices.",
+      "scope_and_credit": "The 1980 source asks the question. Shiu and van Doorn give later written solutions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b887ef2c5c5d3971e6874babadb74864fa0b64322d52436c849a8fe4b00ce4a8",
+  "repository": "lean4human/L4H-20261212-203055-2E45-HarmonicFractionsAreReducibleInfinitelyOften",
+  "reviewer_operation": "site-review-kvmtOA9OeRXew0w-kbmZWJE05mefW31z3OqCmc8zIW8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page 34 scan asks whether the gcd of the prescribed numerator and lcm exceeds one infinitely often. The sum limits, lcm and exact quotient sum determine the same numerator as the printed rational identity. The guard preserves positive indices and Set.Infinite captures the full second clause. Both translations state the same claim. The paired gcd-equals-one question is a separate clause.",
+  "source_digest": "8f57a0bd45769e52fc865589e1459c36507beb98026b83093700e292e03fd8e9",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该命题询问调和数通分后出现约分的下标是否无穷。已知显式无界族给出了可供形式化验证的构造。"
         }
       },
+      "review": {
+        "boundary_cases": "The index zero is outside the domain. At one the gcd is one. At six the gcd is three.",
+        "correspondence": {
+          "conclusion": "The set of positive indices for which the gcd of the two prescribed integers exceeds one is infinite.",
+          "correspondence": "The lcm, exact integer quotients, positive-index guard and strict gcd inequality match the original formula and question.",
+          "definitions": "The book writes a over L_n. The manuscript writes a_n and expands the common numerator by multiplying the harmonic sum by L_n.",
+          "hypotheses": "The index n is a positive integer. The summation runs over positive integers up to n.",
+          "reviewer": "site-review-kvmtOA9OeRXew0w-kbmZWJE05mefW31z3OqCmc8zIW8",
+          "scope": "The target covers the book's reducibility infinitude clause only.",
+          "source_statement": "Erdős and Graham, Old and New Problems and Results in Combinatorial Number Theory, Section 4, printed page 34 (PDF page 30), second infinitude clause of the sentence beginning “If we set”."
+        },
+        "dependencies": "The frozen file imports Mathlib. Shiu, van Doorn, Palomar and PR 8217 are attribution and review evidence.",
+        "domains": "The index, lcm, common numerator and gcd use natural numbers. The harmonic-sum identity is interpreted over the rationals.",
+        "evidence": {
+          "audit_sha256": "c7dd5162b75db2be865691c59395131c61ff65ff7427a4b9adefdab7f7e66eec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b887ef2c5c5d3971e6874babadb74864fa0b64322d52436c849a8fe4b00ce4a8"
+        },
+        "nonvacuity": "The family 2·3^k for integers k ≥ 1 is strictly increasing and has gcd divisible by three.",
+        "preparer": "site-publication-c30fdab7560cbe12edf4b624ad7f28bc6e14776d",
+        "reviewer": "site-review-kvmtOA9OeRXew0w-kbmZWJE05mefW31z3OqCmc8zIW8",
+        "source_sha256": "8f57a0bd45769e52fc865589e1459c36507beb98026b83093700e292e03fd8e9",
+        "target_digest": "06aba4f1bb26f345a9391dc1e7d8be61dd24ccb3364090ecd82584a69982e957"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "c30fdab7560cbe12edf4b624ad7f28bc6e14776d",
         "sha256": "8f57a0bd45769e52fc865589e1459c36507beb98026b83093700e292e03fd8e9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "06aba4f1bb26f345a9391dc1e7d8be61dd24ccb3364090ecd82584a69982e957"
     }
   }
