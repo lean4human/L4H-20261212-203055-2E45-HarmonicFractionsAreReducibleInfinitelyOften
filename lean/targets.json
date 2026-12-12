@@ -32,8 +32,8 @@
         "locator": "Section 4, Unit Fractions, printed page 34 (PDF page 30), the second infinitude clause in the sentence beginning “If we set”. It asks about a common divisor greater than one.",
         "path": "README.md",
         "prior_credit": "Peter Shiu’s Theorem 2 gives an infinite family by taking prime three and leading digit two. Thomas F. Bloom credits Stefan Steinerberger with the base-three argument. Laughing Bear provided a complete Lean script for the infinitude in Formal Conjectures pull request 8217.",
-        "revision": "5cd12419c4cfe07b6a6b5ef31ba38737bf876444",
-        "sha256": "971c0c78193da7eded5276b8e73ee09fc8710e653b03436d9d9c500cb74d9a7a"
+        "revision": "c74fc572e6fd6646d6be223a6b2f5e17bbbf85fb",
+        "sha256": "e203d089af19331b7af1a2bb4d961423c492a3fc164318b619a0144f088364ef"
       },
       "state": "preparing",
       "target_digest": "06aba4f1bb26f345a9391dc1e7d8be61dd24ccb3364090ecd82584a69982e957"
