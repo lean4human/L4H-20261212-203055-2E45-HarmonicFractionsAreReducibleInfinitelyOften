@@ -31,9 +31,9 @@
         ],
         "locator": "Section 4, Unit Fractions, printed page 34 (PDF page 30), the second infinitude clause in the sentence beginning “If we set”. It asks about a common divisor greater than one.",
         "path": "README.md",
-        "prior_credit": "Peter Shiu’s Theorem 2 gives an infinite family by taking prime three and leading digit two. Thomas F. Bloom credits Stefan Steinerberger with the base-three argument. Laughing Bear provided a complete Lean script for the infinitude in Formal Conjectures pull request 8217.",
-        "revision": "c74fc572e6fd6646d6be223a6b2f5e17bbbf85fb",
-        "sha256": "e203d089af19331b7af1a2bb4d961423c492a3fc164318b619a0144f088364ef"
+        "prior_credit": "Peter Shiu’s Theorem 2 proves the infinite family from prime three and leading digit two. Thomas F. Bloom credits Stefan Steinerberger with the base-three argument. Alexander Wilms formally verified the relevant prime divisibility criterion through Palomar. Wouter van Doorn’s Corollary 2 gives a separate proof through infinitely many strict drops in the reduced denominator. Laughing Bear provided a direct Lean proof script at the pinned revision of Formal Conjectures pull request 8217. Its first upstream build attempt requires approval.",
+        "revision": "c30fdab7560cbe12edf4b624ad7f28bc6e14776d",
+        "sha256": "8f57a0bd45769e52fc865589e1459c36507beb98026b83093700e292e03fd8e9"
       },
       "state": "preparing",
       "target_digest": "06aba4f1bb26f345a9391dc1e7d8be61dd24ccb3364090ecd82584a69982e957"
