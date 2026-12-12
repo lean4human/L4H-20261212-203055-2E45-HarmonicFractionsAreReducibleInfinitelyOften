@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-203055-2E45-HarmonicFractionsAreReducibleInfinitelyOften",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $L_n=\\operatorname{lcm}(1,\\ldots,n)$ and define $a_n$ by $\\sum_{k=1}^{n}\\frac{1}{k}=\\frac{a_n}{L_n}$. Are there infinitely many positive integers $n$ for which $\\gcd(a_n,L_n)>1$?",
+          "title": "Erdős and Graham’s question on infinitely many reducible harmonic fractions",
+          "value": "The target asks how often cancellation strictly lowers the denominator of a harmonic number. The known explicit unbounded family makes this a direct target for formal verification."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $L_n=\\operatorname{lcm}(1,\\ldots,n)$，并由 $\\sum_{k=1}^{n}\\frac{1}{k}=\\frac{a_n}{L_n}$ 定义 $a_n$。是否有无穷多个正整数 $n$ 满足 $\\gcd(a_n,L_n)>1$？",
+          "title": "埃尔德什和格雷厄姆的调和数通分可约无穷性问题",
+          "value": "该命题询问调和数通分后出现约分的下标是否无穷。已知显式无界族给出了可供形式化验证的构造。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 4, Unit Fractions, printed page 34 (PDF page 30), the second infinitude clause in the sentence beginning “If we set”. It asks about a common divisor greater than one.",
+        "path": "README.md",
+        "prior_credit": "Peter Shiu’s Theorem 2 gives an infinite family by taking prime three and leading digit two. Thomas F. Bloom credits Stefan Steinerberger with the base-three argument. Laughing Bear provided a complete Lean script for the infinitude in Formal Conjectures pull request 8217.",
+        "revision": "5cd12419c4cfe07b6a6b5ef31ba38737bf876444",
+        "sha256": "971c0c78193da7eded5276b8e73ee09fc8710e653b03436d9d9c500cb74d9a7a"
+      },
+      "state": "preparing",
+      "target_digest": "06aba4f1bb26f345a9391dc1e7d8be61dd24ccb3364090ecd82584a69982e957"
+    }
+  }
 }
